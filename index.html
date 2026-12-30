@@ -33,32 +33,55 @@
   .icon:active{background:var(--ub)}
 
   #chat{flex:1;overflow-y:auto;padding:8px 16px 16px;max-width:720px;width:100%;margin:0 auto}
-  #hello{text-align:center;margin-top:18vh}
+  #hello{text-align:center;margin-top:16vh}
   #hello .big{font-size:30px;line-height:1.25}
   #hello .big span{color:var(--ac)}
   #hello p{color:var(--mut);margin-top:10px}
   .m{margin:14px 0;line-height:1.55;font-size:16px;white-space:pre-wrap;word-wrap:break-word}
   .u{background:var(--ub);padding:10px 14px;border-radius:18px;max-width:85%;margin-left:auto;width:fit-content}
+  .ims{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .ims img{width:72px;height:72px;object-fit:cover;border-radius:10px}
   .a pre{background:var(--code);padding:12px;border-radius:12px;overflow-x:auto;font-size:13px;white-space:pre}
   .a code{background:var(--code);padding:2px 5px;border-radius:5px;font-size:14px}
   .a pre code{background:none;padding:0}
   .copy{display:inline-block;margin-top:6px;border:0;background:none;color:var(--mut);font-size:13px;padding:2px 0}
+  .tag{color:var(--mut);font-size:12px;margin-top:6px}
   .dots span{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--ac);animation:b 1.2s infinite ease-in-out}
   .dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
   @keyframes b{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
 
   #dock{padding:8px 12px calc(10px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;position:relative}
   #composer{background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:10px 10px 8px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-  #chip{display:none;align-items:center;gap:8px;font-size:13px;color:var(--mut);padding:2px 0 6px}
-  #chip button{border:0;background:var(--ub);color:var(--fg);border-radius:10px;padding:2px 8px}
+  #thumbs{display:none;gap:8px;overflow-x:auto;padding:2px 0 8px}
+  .th{position:relative;flex:0 0 auto}
+  .th img{width:64px;height:64px;object-fit:cover;border-radius:12px;display:block}
+  .th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#000;color:#fff;font-size:13px;line-height:1;padding:0}
+  .th .vl{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 6px;border-radius:8px}
+  #webpill{display:none;align-self:flex-start;margin-bottom:6px;border:0;background:var(--ub);color:var(--ac);font-size:13px;font-weight:600;border-radius:12px;padding:4px 10px}
   #t{width:100%;border:0;outline:0;resize:none;background:transparent;color:var(--fg);font:inherit;font-size:16px;line-height:1.4;max-height:140px;padding:4px 0}
   #t::placeholder{color:var(--mut)}
   .row{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+  .right{display:flex;align-items:center;gap:8px}
   #plus{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:transparent;color:var(--fg);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
   #act{width:38px;height:38px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
-  #act.rec{background:#d33;animation:p 1.2s infinite}
-  @keyframes p{0%{box-shadow:0 0 0 0 rgba(221,51,51,.5)}100%{box-shadow:0 0 0 14px rgba(221,51,51,0)}}
-  #menu{display:none;position:absolute;left:12px;bottom:calc(100% - 4px);background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:6px;min-width:250px;box-shadow:0 8px 28px rgba(0,0,0,.18);z-index:5}
+  #vbtn{width:38px;height:38px;border-radius:50%;border:0;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:2px}
+  #vbtn i{display:block;width:3px;border-radius:2px;background:var(--bg)}
+  #vbtn i:nth-child(1){height:8px}#vbtn i:nth-child(2){height:16px}#vbtn i:nth-child(3){height:11px}#vbtn i:nth-child(4){height:15px}#vbtn i:nth-child(5){height:7px}
+
+  #recRow{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+  .rbtn{width:38px;height:38px;border-radius:50%;border:0;font-size:18px;display:flex;align-items:center;justify-content:center}
+  #rCancel{background:var(--ub);color:var(--fg)}
+  #rDone{background:var(--ac);color:#fff}
+  .rmid{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+  .bars{display:flex;align-items:center;gap:3px;height:28px;flex:1;justify-content:center}
+  .bars i{display:block;width:4px;height:6px;border-radius:2px;background:var(--ac);animation:w 1s infinite ease-in-out}
+  .bars i:nth-child(2n){animation-delay:.15s}.bars i:nth-child(3n){animation-delay:.3s}.bars i:nth-child(5n){animation-delay:.45s}
+  @keyframes w{0%,100%{height:5px}50%{height:26px}}
+  #rTime{color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+  .recdot{width:10px;height:10px;border-radius:50%;background:#d33;animation:p 1.2s infinite}
+  @keyframes p{0%{box-shadow:0 0 0 0 rgba(221,51,51,.5)}100%{box-shadow:0 0 0 12px rgba(221,51,51,0)}}
+
+  #menu{display:none;position:absolute;left:12px;bottom:calc(100% - 4px);background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:6px;min-width:260px;box-shadow:0 8px 28px rgba(0,0,0,.18);z-index:5}
   #menu button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:20px;border:0;background:none;color:var(--fg);padding:12px;border-radius:12px;font-size:15px;text-align:left}
   #menu button:active{background:var(--ub)}
   #menu .st{color:var(--mut);font-size:13px}
@@ -67,6 +90,24 @@
   #top button{display:block;width:100%;border:0;background:none;color:var(--fg);padding:12px;border-radius:12px;font-size:15px;text-align:left}
   #top button:active{background:var(--ub)}
   .note{text-align:center;color:var(--mut);font-size:12px;margin-top:8px}
+
+  #vo{display:none;position:fixed;inset:0;background:var(--bg);z-index:20;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(30px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom))}
+  #vo .vt{font-size:18px;color:var(--mut)}
+  #orbwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;width:100%}
+  .orb{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0a283,var(--ac) 60%,#8f3f24);box-shadow:0 0 50px rgba(201,100,66,.45);transition:transform .3s}
+  .orb.listening{animation:lis 1.6s infinite ease-in-out}
+  .orb.thinking{animation:thk 1.2s infinite linear;opacity:.8}
+  .orb.speaking{animation:spk .7s infinite ease-in-out}
+  .orb.idle{opacity:.5}
+  @keyframes lis{0%,100%{transform:scale(1);box-shadow:0 0 40px rgba(201,100,66,.35)}50%{transform:scale(1.12);box-shadow:0 0 80px rgba(201,100,66,.6)}}
+  @keyframes thk{0%{transform:scale(.95) rotate(0)}50%{transform:scale(1.02) rotate(180deg)}100%{transform:scale(.95) rotate(360deg)}}
+  @keyframes spk{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  #vstat{font-size:22px}
+  #vtxt{color:var(--mut);font-size:16px;text-align:center;max-width:90%;min-height:44px;line-height:1.4}
+  .vbtns{display:flex;gap:26px;align-items:center}
+  .vb{width:64px;height:64px;border-radius:50%;border:0;font-size:24px;display:flex;align-items:center;justify-content:center}
+  #vEnd{background:#d33;color:#fff}
+  #vTap{background:var(--ub);color:var(--fg);font-size:15px;width:auto;border-radius:32px;padding:0 22px}
 </style>
 </head>
 <body>
@@ -93,32 +134,58 @@
 
   <div id="dock">
     <div id="menu">
-      <button id="mAttach" type="button"><span>Photos or video</span><span class="st">Add</span></button>
+      <button id="mCam" type="button"><span>Take a photo</span><span class="st">Camera</span></button>
+      <button id="mImg" type="button"><span>Photo library</span><span class="st">Add</span></button>
+      <button id="mVid" type="button"><span>Video</span><span class="st">Add</span></button>
       <button id="mWeb" type="button"><span>Web search</span><span class="st" id="sWeb">Off</span></button>
       <button id="mSpk" type="button"><span>Read replies aloud</span><span class="st" id="sSpk">Off</span></button>
     </div>
     <div id="composer">
-      <div id="chip"><span id="chipText"></span><button id="chipX" type="button">Remove</button></div>
+      <div id="thumbs"></div>
+      <button id="webpill" type="button">🌐 Web search on · tap to turn off</button>
       <textarea id="t" rows="1" placeholder="Ask Andile anything"></textarea>
-      <div class="row">
+      <div class="row" id="mainRow">
         <button id="plus" type="button" aria-label="Add">+</button>
-        <button id="act" type="button" aria-label="Send or talk">🎤</button>
+        <div class="right">
+          <button id="act" type="button" aria-label="Dictate or send">🎤</button>
+          <button id="vbtn" type="button" aria-label="Voice conversation"><i></i><i></i><i></i><i></i><i></i></button>
+        </div>
+      </div>
+      <div id="recRow">
+        <button class="rbtn" id="rCancel" type="button" aria-label="Cancel">✕</button>
+        <div class="rmid"><span class="recdot"></span><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="rTime">0:00</span></div>
+        <button class="rbtn" id="rDone" type="button" aria-label="Done">✓</button>
       </div>
     </div>
-    <input id="file" type="file" accept="image/*,video/*" multiple style="display:none">
+    <input id="fileCam" type="file" accept="image/*" capture="environment" style="display:none">
+    <input id="fileImg" type="file" accept="image/*" multiple style="display:none">
+    <input id="fileVid" type="file" accept="video/*" style="display:none">
     <div class="note">AI can make mistakes. Not financial advice.</div>
+  </div>
+</div>
+
+<div id="vo">
+  <div class="vt">Voice conversation</div>
+  <div id="orbwrap">
+    <div class="orb idle" id="orb"></div>
+    <div id="vstat">Starting...</div>
+    <div id="vtxt"></div>
+  </div>
+  <div class="vbtns">
+    <button class="vb" id="vEnd" type="button" aria-label="End">✕</button>
+    <button class="vb" id="vTap" type="button">Tap to talk</button>
   </div>
 </div>
 
 <script>
 const URL_BASE = "https://waokhyfczaxcsskwgrrb.supabase.co";
-const KEY = “sb_publishable_I0fMsGqpVy7-kImGUa5qqQ_yuRAPRq1”;
+const DEFAULT_KEY = "sb_publishable_I0fMsGqpVy7-kImGUa5qqQ_yuRAPRq1";
+let KEY = DEFAULT_KEY;
+try { KEY = localStorage.getItem("andile_key") || DEFAULT_KEY; } catch (e) {}
 const URL_FN = URL_BASE + "/functions/v1/Chat";
 const $ = (id) => document.getElementById(id);
 const chat = $("chat"), loginBox = $("login"), appBox = $("app"), msg = $("msg"), t = $("t");
 window.onerror = (m) => { msg.textContent = "Error: " + m; };
-
-const ICON_MIC = "🎤", ICON_SEND = "➤", ICON_STOP = "■";
 
 let hist = [], mems = [], convId = null;
 try { hist = JSON.parse(localStorage.getItem("andile_history") || "[]"); } catch (e) {}
@@ -129,6 +196,12 @@ try { session = JSON.parse(localStorage.getItem("andile_session") || "null"); } 
 function saveSession(s){
   session = s;
   try { if (s) localStorage.setItem("andile_session", JSON.stringify(s)); else localStorage.removeItem("andile_session"); } catch (e) {}
+}
+function keyProblem(text){
+  if (/api.?key/i.test(text || "")) {
+    const k = prompt("The app key looks wrong. Paste your Supabase publishable key (starts with sb_publishable):");
+    if (k) { try { localStorage.setItem("andile_key", k.trim()); } catch (e) {} location.reload(); }
+  }
 }
 async function authCall(path, body){
   const r = await fetch(URL_BASE + "/auth/v1/" + path, {
@@ -187,14 +260,24 @@ function md(s){
   return s;
 }
 function hideHello(){ const h = $("hello"); if (h) h.remove(); }
-function add(text, cls){
+function add(text, cls, imgs){
   hideHello();
   const d = document.createElement("div");
   d.className = "m " + cls;
   if (cls === "a") {
     d.innerHTML = md(text);
     if (text) addCopy(d, text);
-  } else d.textContent = text;
+  } else {
+    const has = imgs && imgs.length;
+    if (has) {
+      const row = document.createElement("div"); row.className = "ims";
+      imgs.slice(0, 4).forEach(im => { const i = document.createElement("img"); i.src = "data:" + im.mime + ";base64," + im.data; row.appendChild(i); });
+      d.appendChild(row);
+    }
+    const s = document.createElement("span");
+    s.textContent = has ? text.replace(/^(📷|🎬) /, "") : text;
+    d.appendChild(s);
+  }
   chat.appendChild(d);
   chat.scrollTop = chat.scrollHeight;
   return d;
@@ -233,7 +316,7 @@ $("in").onclick = async () => {
   msg.textContent = "Please wait...";
   try {
     const {ok, data} = await authCall("token?grant_type=password", {email: $("em").value.trim(), password: $("pw").value});
-    if (!ok || !data.access_token) { msg.textContent = data.msg || data.error_description || data.message || "Login failed."; return; }
+    if (!ok || !data.access_token) { const m = data.msg || data.error_description || data.message || "Login failed."; msg.textContent = m; keyProblem(m); return; }
     saveSession(toSession(data)); msg.textContent = ""; show(true);
   } catch (e) { msg.textContent = "Error: " + e; }
 };
@@ -241,7 +324,7 @@ $("up").onclick = async () => {
   msg.textContent = "Please wait...";
   try {
     const {ok, data} = await authCall("signup", {email: $("em").value.trim(), password: $("pw").value});
-    if (!ok) { msg.textContent = data.msg || data.error_description || data.message || "Could not create account."; return; }
+    if (!ok) { const m = data.msg || data.error_description || data.message || "Could not create account."; msg.textContent = m; keyProblem(m); return; }
     if (data.access_token) { saveSession(toSession(data)); msg.textContent = ""; show(true); }
     else msg.textContent = "Account created. Now tap Log in.";
   } catch (e) { msg.textContent = "Error: " + e; }
@@ -258,16 +341,21 @@ $("new").onclick = async () => {
   if (convId) await db("DELETE", "messages?conversation_id=eq." + convId);
 };
 let speakOn = false, webOn = false;
-$("mWeb").onclick = () => { webOn = !webOn; $("sWeb").textContent = webOn ? "On" : "Off"; $("sWeb").classList.toggle("on", webOn); };
+function setWeb(v){ webOn = v; $("sWeb").textContent = v ? "On" : "Off"; $("sWeb").classList.toggle("on", v); $("webpill").style.display = v ? "block" : "none"; }
+$("mWeb").onclick = () => { setWeb(!webOn); closeMenus(); };
+$("webpill").onclick = () => setWeb(false);
 $("mSpk").onclick = () => {
   speakOn = !speakOn; $("sSpk").textContent = speakOn ? "On" : "Off"; $("sSpk").classList.toggle("on", speakOn);
   if (!speakOn && window.speechSynthesis) speechSynthesis.cancel();
 };
-$("mAttach").onclick = () => { closeMenus(); $("file").click(); };
+$("mCam").onclick = () => { closeMenus(); $("fileCam").click(); };
+$("mImg").onclick = () => { closeMenus(); $("fileImg").click(); };
+$("mVid").onclick = () => { closeMenus(); $("fileVid").click(); };
+function plain(x){ return x.replace(/[*`#_]/g, "").replace(/\n+/g, ". "); }
 function speak(x){
   if (!speakOn || !window.speechSynthesis) return;
   speechSynthesis.cancel();
-  speechSynthesis.speak(new SpeechSynthesisUtterance(x.replace(/[*`#]/g, "")));
+  speechSynthesis.speak(new SpeechSynthesisUtterance(plain(x)));
 }
 
 /* ---------- attachments ---------- */
@@ -308,42 +396,70 @@ function videoFrames(file){
     v.src = url; v.load();
   });
 }
-function clearPending(){ pending = []; pendingIsVideo = false; $("file").value = ""; $("chip").style.display = "none"; refreshAct(); }
-$("chipX").onclick = clearPending;
-$("file").onchange = async () => {
-  const files = Array.from($("file").files || []);
+function renderThumbs(){
+  const box = $("thumbs");
+  box.innerHTML = "";
+  if (!pending.length) { box.style.display = "none"; return; }
+  box.style.display = "flex";
+  const list = pendingIsVideo ? [pending[0]] : pending;
+  list.forEach((im, idx) => {
+    const w = document.createElement("div"); w.className = "th";
+    const i = document.createElement("img"); i.src = "data:" + im.mime + ";base64," + im.data;
+    const x = document.createElement("button"); x.type = "button"; x.textContent = "×";
+    x.onclick = () => { if (pendingIsVideo) pending = []; else pending.splice(idx, 1); if (!pending.length) pendingIsVideo = false; renderThumbs(); refreshAct(); };
+    w.appendChild(i); w.appendChild(x);
+    if (pendingIsVideo) { const l = document.createElement("span"); l.className = "vl"; l.textContent = "🎬 Video"; w.appendChild(l); }
+    box.appendChild(w);
+  });
+}
+function clearPending(){ pending = []; pendingIsVideo = false; ["fileCam","fileImg","fileVid"].forEach(id => $(id).value = ""); renderThumbs(); refreshAct(); }
+async function takeFiles(files){
+  files = Array.from(files || []);
   if (!files.length) return;
-  $("chip").style.display = "flex"; $("chipText").textContent = "Preparing...";
+  const box = $("thumbs"); box.style.display = "flex"; box.textContent = "Preparing...";
   try {
-    pending = []; pendingIsVideo = false;
-    for (const f of files.slice(0, 8)) {
-      if (f.type.startsWith("video/")) { pendingIsVideo = true; pending = await videoFrames(f); break; }
-      pending.push({mime: "image/jpeg", data: await imgJpeg(f, 1280)});
+    if (files[0].type.startsWith("video/")) {
+      pending = await videoFrames(files[0]); pendingIsVideo = true;
+    } else {
+      if (pendingIsVideo) { pending = []; pendingIsVideo = false; }
+      for (const f of files.slice(0, 8)) {
+        if (pending.length >= 8) break;
+        pending.push({mime: "image/jpeg", data: await imgJpeg(f, 1280)});
+      }
     }
-    $("chipText").textContent = pendingIsVideo ? "🎬 Video attached" : "📷 " + pending.length + " image(s) attached";
-    refreshAct();
+    renderThumbs(); refreshAct();
   } catch (e) {
     clearPending(); add("Could not read that file.", "a");
   }
-};
+}
+$("fileCam").onchange = () => takeFiles($("fileCam").files);
+$("fileImg").onchange = () => takeFiles($("fileImg").files);
+$("fileVid").onchange = () => takeFiles($("fileVid").files);
 
 /* ---------- composer ---------- */
 function autosize(){ t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 140) + "px"; }
-let listening = false, rec = null, baseText = "";
 function hasContent(){ return t.value.trim().length > 0 || pending.length > 0; }
 function refreshAct(){
-  const a = $("act");
-  a.classList.toggle("rec", listening);
-  a.textContent = listening ? ICON_STOP : (hasContent() ? ICON_SEND : ICON_MIC);
+  $("act").textContent = hasContent() ? "➤" : "🎤";
+  $("vbtn").style.display = hasContent() ? "none" : "flex";
 }
 t.addEventListener("input", () => { autosize(); refreshAct(); });
 t.addEventListener("keydown", (e) => {
   const touch = matchMedia("(pointer:coarse)").matches;
   if (e.key === "Enter" && !e.shiftKey && !touch) { e.preventDefault(); send(); }
 });
+
+/* ---------- dictation with recording bar ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-function startMic(){
-  if (!SR) { add("Voice typing is not supported in this browser. Tip: tap the microphone key on your keyboard instead.", "a"); return; }
+let rec = null, dictating = false, baseText = "", recTimer = null, recSecs = 0;
+function recUI(on){
+  $("recRow").style.display = on ? "flex" : "none";
+  $("mainRow").style.display = on ? "none" : "flex";
+  clearInterval(recTimer);
+  if (on) { recSecs = 0; $("rTime").textContent = "0:00"; recTimer = setInterval(() => { recSecs++; $("rTime").textContent = Math.floor(recSecs / 60) + ":" + String(recSecs % 60).padStart(2, "0"); }, 1000); }
+}
+function startDictation(){
+  if (!SR) { add("Voice typing is not supported in this browser. Tip: tap the microphone key on your iPhone keyboard instead.", "a"); return; }
   try {
     rec = new SR();
     rec.lang = "en-ZA"; rec.continuous = true; rec.interimResults = true;
@@ -354,52 +470,135 @@ function startMic(){
       t.value = (baseText ? baseText + " " : "") + s;
       autosize(); refreshAct();
     };
-    rec.onerror = () => { listening = false; refreshAct(); add("Could not hear you. Allow the microphone in Safari settings.", "a"); };
-    rec.onend = () => { listening = false; refreshAct(); };
-    rec.start(); listening = true; refreshAct();
-  } catch (e) { listening = false; refreshAct(); add("Voice typing failed to start.", "a"); }
+    rec.onerror = () => { if (dictating) { dictating = false; recUI(false); add("Could not hear you. Allow the microphone for this site in Safari settings.", "a"); } };
+    rec.onend = () => { dictating = false; recUI(false); refreshAct(); };
+    rec.start(); dictating = true; recUI(true);
+  } catch (e) { dictating = false; recUI(false); add("Voice typing failed to start.", "a"); }
 }
-$("act").onclick = () => {
-  if (listening) { try { rec.stop(); } catch (e) {} return; }
-  if (hasContent()) send(); else startMic();
-};
+$("rDone").onclick = () => { try { rec.stop(); } catch (e) {} };
+$("rCancel").onclick = () => { dictating = false; try { rec.abort(); } catch (e) {} t.value = baseText; autosize(); recUI(false); refreshAct(); };
+$("act").onclick = () => { if (hasContent()) send(); else startDictation(); };
 
-/* ---------- send ---------- */
-async function send(){
-  if (listening) { try { rec.stop(); } catch (e) {} }
-  let text = t.value.trim();
-  const imgs = pending, isVid = pendingIsVideo;
-  if (!text && !imgs.length) return;
-  if (!text) text = isVid ? "Describe what happens in this video." : "Analyse this.";
-
+/* ---------- ask (used by typing, dictation and voice mode) ---------- */
+async function ask(text, imgs, isVid, voice){
   if (/^remember[:\s]/i.test(text)) {
     const fact = text.replace(/^remember[:\s]+/i, "").trim();
     if (fact) { mems.push(fact); db("POST", "memories", {content: fact}); }
   }
-  t.value = ""; autosize(); clearPending(); closeMenus();
   const shown = imgs.length ? (isVid ? "🎬 " : "📷 ") + text : text;
-  add(shown, "u");
+  add(shown, "u", imgs);
   const wait = thinking();
   try {
     const token = await getToken();
-    if (!token) { wait.textContent = "Please log in again."; return; }
+    if (!token) { wait.textContent = "Please log in again."; return null; }
     const sendText = isVid ? "These are 8 frames sampled evenly from one video, in order. " + text : text;
     const r = await fetch(URL_FN, {
       method: "POST",
       headers: {"Content-Type": "application/json", "Authorization": "Bearer " + token, "apikey": KEY},
-      body: JSON.stringify({message: sendText, history: hist, images: imgs, memories: mems, search: webOn})
+      body: JSON.stringify({message: sendText, history: hist, images: imgs, memories: mems, search: webOn, voice: !!voice})
     });
     const data = await r.json();
     const reply = data.reply || "No reply received.";
     setReply(wait, reply);
-    if (!reply.startsWith("Error") && !reply.startsWith("Please")) {
-      hist.push({role: "user", text: shown});
-      hist.push({role: "assistant", text: reply});
-      saveHist(); speak(reply);
-      await saveMsg("user", shown); await saveMsg("assistant", reply);
+    if (webOn) {
+      const tg = document.createElement("div"); tg.className = "tag";
+      tg.textContent = data.searched ? "🌐 Searched the web" : "🌐 No web results. Search may not be available on the free plan, so this was answered without it.";
+      wait.appendChild(tg);
     }
-  } catch (err) { wait.textContent = "Error: " + err; }
+    if (reply.startsWith("Error") || reply.startsWith("Please")) return null;
+    hist.push({role: "user", text: shown});
+    hist.push({role: "assistant", text: reply});
+    saveHist();
+    if (!voice) speak(reply);
+    saveMsg("user", shown).then(() => saveMsg("assistant", reply));
+    return reply;
+  } catch (err) { wait.textContent = "Error: " + err; return null; }
 }
+function send(){
+  if (dictating) { try { rec.stop(); } catch (e) {} }
+  let text = t.value.trim();
+  const imgs = pending, isVid = pendingIsVideo;
+  if (!text && !imgs.length) return;
+  if (!text) text = isVid ? "Describe what happens in this video." : "Analyse this.";
+  t.value = ""; autosize(); pending = []; pendingIsVideo = false; clearPending(); closeMenus();
+  ask(text, imgs, isVid, false);
+}
+
+/* ---------- voice conversation mode ---------- */
+let vmOn = false, vmState = "idle", vrec = null;
+function vmSet(state, label){
+  vmState = state;
+  $("orb").className = "orb " + state;
+  $("vstat").textContent = label;
+  $("vTap").textContent = state === "speaking" ? "Tap to interrupt" : (state === "listening" ? "Listening..." : "Tap to talk");
+}
+function vmListen(){
+  if (!vmOn) return;
+  if (!SR) { vmSet("idle", "Voice is not supported in this browser."); return; }
+  let finalText = "", blocked = false;
+  try {
+    vrec = new SR();
+    vrec.lang = "en-ZA"; vrec.continuous = false; vrec.interimResults = true;
+    vrec.onresult = (e) => {
+      let s = "";
+      for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript;
+      finalText = s; $("vtxt").textContent = s;
+    };
+    vrec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        blocked = true; vmSet("idle", "Microphone blocked. Allow it in Safari settings.");
+      }
+    };
+    vrec.onend = () => {
+      if (!vmOn || blocked || vmState !== "listening") return;
+      if (finalText.trim()) vmAsk(finalText.trim());
+      else setTimeout(vmListen, 400);
+    };
+    $("vtxt").textContent = "";
+    vmSet("listening", "Listening...");
+    vrec.start();
+  } catch (e) { vmSet("idle", "Could not start the microphone."); }
+}
+async function vmAsk(text){
+  vmSet("thinking", "Thinking...");
+  $("vtxt").textContent = text;
+  const reply = await ask(text, [], false, true);
+  if (!vmOn) return;
+  if (!reply) { vmSet("idle", "Something went wrong. Tap to talk."); return; }
+  vmSpeak(reply);
+}
+function vmSpeak(reply){
+  if (!window.speechSynthesis) { vmListen(); return; }
+  vmSet("speaking", "Speaking...");
+  $("vtxt").textContent = reply.length > 140 ? reply.slice(0, 140) + "..." : reply;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(plain(reply));
+  u.onend = () => { if (vmOn && vmState === "speaking") vmListen(); };
+  u.onerror = () => { if (vmOn && vmState === "speaking") vmListen(); };
+  speechSynthesis.speak(u);
+}
+function vmStart(){
+  closeMenus();
+  vmOn = true;
+  $("vo").style.display = "flex";
+  try { if (window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); } catch (e) {}
+  vmListen();
+}
+function vmEnd(){
+  vmOn = false;
+  try { if (vrec) vrec.abort(); } catch (e) {}
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  $("vo").style.display = "none";
+  vmSet("idle", "Starting...");
+}
+$("vbtn").onclick = vmStart;
+$("vEnd").onclick = vmEnd;
+$("vTap").onclick = () => {
+  if (vmState === "speaking") { try { speechSynthesis.cancel(); } catch (e) {} vmState = "idle"; vmListen(); }
+  else if (vmState === "idle") vmListen();
+};
+$("orb").onclick = () => $("vTap").onclick();
+
 refreshAct(); autosize(); show(!!session);
 </script>
 </body>
