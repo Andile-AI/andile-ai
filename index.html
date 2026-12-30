@@ -13,8 +13,11 @@
   .m{max-width:85%;margin:8px 0;padding:10px 12px;border-radius:14px;white-space:pre-wrap;line-height:1.4}
   .u{background:#a05a10;margin-left:auto}
   .a{background:#262626}
+  #bar{display:flex;gap:6px;padding:8px 10px 0;background:#1b1b1b}
+  #bar button{padding:8px 10px;border:0;border-radius:10px;background:#333;color:#eee;font-size:16px}
+  #bar button.on{background:#2a7a3a}
   form{display:flex;gap:8px;padding:10px;background:#1b1b1b}
-  input{flex:1;padding:12px;border-radius:12px;border:0;font-size:16px}
+  input{flex:1;padding:12px;border-radius:12px;border:0;font-size:16px;min-width:0}
   button.s{padding:12px 16px;border:0;border-radius:12px;background:#a05a10;color:#fff;font-size:16px}
   #login{display:flex;flex-direction:column;gap:10px;padding:24px;margin:auto;width:85%;max-width:360px}
   #login input{flex:none}
@@ -33,7 +36,14 @@
 <div id="app" style="display:none;flex:1;flex-direction:column;min-height:0">
   <header><h1>Andile AI</h1><span><button id="new" type="button">New chat</button><button id="out" type="button">Log out</button></span></header>
   <div id="chat"></div>
+  <div id="bar">
+    <button id="clip" type="button">📎</button>
+    <button id="mic" type="button">🎤</button>
+    <button id="spk" type="button">🔊</button>
+    <button id="web" type="button">🌐</button>
+  </div>
   <form id="f">
+    <input id="file" type="file" accept="image/*,video/*" multiple style="display:none">
     <input id="t" placeholder="Ask Andile..." autocomplete="off">
     <button class="s">Send</button>
   </form>
@@ -44,10 +54,9 @@ const KEY = "sb_publishable_I0fMsGqpVy7-kImGUa5qqQ_yuRAPRq1";
 const URL_FN = URL_BASE + "/functions/v1/Chat";
 const $ = (id) => document.getElementById(id);
 const chat = $("chat"), loginBox = $("login"), appBox = $("app"), msg = $("msg");
-
 window.onerror = (m) => { msg.textContent = "Error: " + m; };
 
-let hist = [];
+let hist = [], mems = [], convId = null;
 try { hist = JSON.parse(localStorage.getItem("andile_history") || "[]"); } catch (e) {}
 function saveHist(){ try { localStorage.setItem("andile_history", JSON.stringify(hist.slice(-40))); } catch (e) {} }
 
@@ -55,10 +64,7 @@ let session = null;
 try { session = JSON.parse(localStorage.getItem("andile_session") || "null"); } catch (e) {}
 function saveSession(s){
   session = s;
-  try {
-    if (s) localStorage.setItem("andile_session", JSON.stringify(s));
-    else localStorage.removeItem("andile_session");
-  } catch (e) {}
+  try { if (s) localStorage.setItem("andile_session", JSON.stringify(s)); else localStorage.removeItem("andile_session"); } catch (e) {}
 }
 
 async function authCall(path, body){
@@ -71,11 +77,8 @@ async function authCall(path, body){
   return {ok: r.ok, data};
 }
 function toSession(d){
-  return {
-    access_token: d.access_token,
-    refresh_token: d.refresh_token,
-    expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600)
-  };
+  return {access_token: d.access_token, refresh_token: d.refresh_token,
+    expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600)};
 }
 async function getToken(){
   if (!session) return null;
@@ -87,6 +90,38 @@ async function getToken(){
   return session.access_token;
 }
 
+async function db(method, path, body){
+  try {
+    const t = await getToken();
+    if (!t) return null;
+    const r = await fetch(URL_BASE + "/rest/v1/" + path, {
+      method,
+      headers: {"apikey": KEY, "Authorization": "Bearer " + t,
+        "Content-Type": "application/json", "Prefer": "return=representation"},
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+async function loadCloud(){
+  const c = await db("GET", "conversations?select=id&order=created_at.asc&limit=1");
+  if (c && c.length) convId = c[0].id;
+  else {
+    const n = await db("POST", "conversations", {title: "Main"});
+    if (n && n.length) convId = n[0].id;
+  }
+  if (convId) {
+    const m = await db("GET", "messages?select=role,content&conversation_id=eq." + convId + "&order=created_at.desc&limit=40");
+    if (m && m.length) { hist = m.reverse().map(x => ({role: x.role, text: x.content})); saveHist(); render(); }
+  }
+  const mm = await db("GET", "memories?select=content&order=created_at.asc");
+  if (mm) mems = mm.map(x => x.content);
+}
+async function saveMsg(role, text){
+  if (convId) await db("POST", "messages", {conversation_id: convId, role, content: text});
+}
+
 function add(text, cls){
   const d = document.createElement("div");
   d.className = "m " + cls;
@@ -95,10 +130,11 @@ function add(text, cls){
   chat.scrollTop = chat.scrollHeight;
   return d;
 }
+function render(){ chat.innerHTML = ""; hist.forEach(h => add(h.text, h.role === "user" ? "u" : "a")); }
 function show(loggedIn){
   loginBox.style.display = loggedIn ? "none" : "flex";
   appBox.style.display = loggedIn ? "flex" : "none";
-  if (loggedIn) { chat.innerHTML = ""; hist.forEach(h => add(h.text, h.role === "user" ? "u" : "a")); }
+  if (loggedIn) { render(); loadCloud(); }
 }
 show(!!session);
 
@@ -107,9 +143,7 @@ $("in").onclick = async () => {
   try {
     const {ok, data} = await authCall("token?grant_type=password", {email: $("em").value.trim(), password: $("pw").value});
     if (!ok || !data.access_token) { msg.textContent = data.msg || data.error_description || data.message || "Login failed."; return; }
-    saveSession(toSession(data));
-    msg.textContent = "";
-    show(true);
+    saveSession(toSession(data)); msg.textContent = ""; show(true);
   } catch (e) { msg.textContent = "Error: " + e; }
 };
 $("up").onclick = async () => {
@@ -122,35 +156,133 @@ $("up").onclick = async () => {
   } catch (e) { msg.textContent = "Error: " + e; }
 };
 $("out").onclick = () => { saveSession(null); show(false); };
-$("new").onclick = () => { hist = []; saveHist(); chat.innerHTML = ""; };
+$("new").onclick = async () => {
+  hist = []; saveHist(); chat.innerHTML = "";
+  if (convId) await db("DELETE", "messages?conversation_id=eq." + convId);
+};
 
+/* ---------- images and video ---------- */
+let pending = [], pendingIsVideo = false;
+$("clip").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const files = Array.from($("file").files || []);
+  if (!files.length) return;
+  $("clip").textContent = "⏳";
+  try {
+    pending = []; pendingIsVideo = false;
+    for (const f of files.slice(0, 8)) {
+      if (f.type.startsWith("video/")) {
+        pendingIsVideo = true;
+        pending = await videoFrames(f);
+        break;
+      }
+      pending.push({mime: "image/jpeg", data: await imgJpeg(f, 1280)});
+    }
+    $("clip").textContent = "📎"; $("clip").classList.add("on");
+    $("t").placeholder = (pendingIsVideo ? "Video attached" : pending.length + " image(s) attached") + ". Ask about it...";
+  } catch (e) {
+    pending = []; $("clip").textContent = "📎";
+    add("Error: could not read that file.", "a");
+  }
+};
+function draw(src, w, h, max){
+  const s = Math.min(1, max / Math.max(w, h));
+  const c = document.createElement("canvas");
+  c.width = Math.round(w * s); c.height = Math.round(h * s);
+  c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.75).split(",")[1];
+}
+function imgJpeg(file, max){
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const d = draw(img, img.width, img.height, max); URL.revokeObjectURL(url); resolve(d); };
+    img.onerror = () => reject(new Error("bad image"));
+    img.src = url;
+  });
+}
+function videoFrames(file){
+  return new Promise((resolve, reject) => {
+    const v = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.preload = "auto";
+    const url = URL.createObjectURL(file);
+    const out = [];
+    const timer = setTimeout(() => reject(new Error("timeout")), 40000);
+    v.onerror = () => { clearTimeout(timer); reject(new Error("bad video")); };
+    v.onloadedmetadata = async () => {
+      try {
+        const n = 8, dur = v.duration || 1;
+        for (let i = 0; i < n; i++) {
+          v.currentTime = dur * (i + 0.5) / n;
+          await new Promise(r => v.addEventListener("seeked", r, {once: true}));
+          out.push({mime: "image/jpeg", data: draw(v, v.videoWidth, v.videoHeight, 960)});
+        }
+        clearTimeout(timer); URL.revokeObjectURL(url); resolve(out);
+      } catch (e) { clearTimeout(timer); reject(e); }
+    };
+    v.src = url; v.load();
+  });
+}
+
+/* ---------- voice, speech, web search ---------- */
+let speakOn = false, webOn = false;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+$("mic").onclick = () => {
+  if (!SR) { add("Voice input is not supported in this browser.", "a"); return; }
+  try {
+    const r = new SR();
+    r.lang = "en-ZA";
+    r.onresult = (e) => { $("t").value = e.results[0][0].transcript; };
+    r.onerror = () => add("Could not hear you. Check microphone permission.", "a");
+    r.start();
+  } catch (e) { add("Voice input failed.", "a"); }
+};
+$("spk").onclick = () => { speakOn = !speakOn; $("spk").classList.toggle("on", speakOn); if (!speakOn && window.speechSynthesis) speechSynthesis.cancel(); };
+$("web").onclick = () => { webOn = !webOn; $("web").classList.toggle("on", webOn); };
+function speak(t){
+  if (!speakOn || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+}
+
+/* ---------- send ---------- */
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();
   const box = $("t");
-  const text = box.value.trim();
-  if (!text) return;
-  box.value = "";
-  add(text, "u");
+  let text = box.value.trim();
+  const imgs = pending, isVid = pendingIsVideo;
+  if (!text && !imgs.length) return;
+  if (!text) text = isVid ? "Describe what happens in this video." : "Analyse this.";
+
+  if (/^remember[:\s]/i.test(text)) {
+    const fact = text.replace(/^remember[:\s]+/i, "").trim();
+    if (fact) { mems.push(fact); db("POST", "memories", {content: fact}); }
+  }
+
+  box.value = ""; pending = []; pendingIsVideo = false;
+  $("file").value = ""; $("clip").classList.remove("on");
+  box.placeholder = "Ask Andile...";
+  const shown = imgs.length ? (isVid ? "🎬 " : "📷 ") + text : text;
+  add(shown, "u");
   const wait = add("Thinking...", "a");
   try {
     const token = await getToken();
     if (!token) { wait.textContent = "Please log in again."; return; }
+    const sendText = isVid ? "These are 8 frames sampled evenly from one video, in order. " + text : text;
     const r = await fetch(URL_FN, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + token,
-        "apikey": KEY
-      },
-      body: JSON.stringify({message: text, history: hist})
+      headers: {"Content-Type": "application/json", "Authorization": "Bearer " + token, "apikey": KEY},
+      body: JSON.stringify({message: sendText, history: hist, images: imgs, memories: mems, search: webOn})
     });
     const data = await r.json();
     const reply = data.reply || "No reply received.";
     wait.textContent = reply;
     if (!reply.startsWith("Error") && !reply.startsWith("Please")) {
-      hist.push({role: "user", text: text});
+      hist.push({role: "user", text: shown});
       hist.push({role: "assistant", text: reply});
       saveHist();
+      speak(reply);
+      await saveMsg("user", shown);
+      await saveMsg("assistant", reply);
     }
   } catch (err) {
     wait.textContent = "Error: " + err;
